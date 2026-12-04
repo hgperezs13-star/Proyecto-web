@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Mapa interactivo Leaflet (sin necesidad de API Key) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="reservas-body">
+    <nav class="nav">
+        <div class="nav__container">
+            <a href="../index.html" class="back-btn" title="Volver al inicio">
+                <i class="fa-solid fa-chevron-left"></i>
+            </a>
+            <h1 class="nav__title">Reserva aquí</h1>
+            <a href="contenido.html" class="nav-shortcut" title="Ver contenido">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="reservas-main">
+        <h2>Consulta nuestras disponibilidades</h2>
+        <p class="subtitle">Explorá nuestras sucursales en el mapa de Argentina y completá los detalles de tu pedido</p>
+
+        <!-- Mapa de Argentina con sucursales -->
+        <section class="branches-map-section" aria-label="Mapa de sucursales en Argentina">
+            <h3>Nuestras sucursales</h3>
+            <p class="branches-hint">Tocá un marcador o elegí una sucursal para ubicarla en el mapa:</p>
+
+            <div class="branches-pills" id="branchPills">
+                <button type="button" class="branch-pill is-active" data-lat="-31.73197" data-lng="-60.5238" data-name="Sucursal Paraná (Entre Ríos)" data-address="San Martín 450, Paraná">
+                    Paraná (ER)
+                </button>
+                <button type="button" class="branch-pill" data-lat="-31.4001" data-lng="-58.0209" data-name="Sucursal Concordia (Entre Ríos)" data-address="Urquiza 820, Concordia">
+                    Concordia (ER)
+                </button>
+                <button type="button" class="branch-pill" data-lat="-32.4846" data-lng="-58.2322" data-name="Sucursal Concepción del Uruguay (Entre Ríos)" data-address="9 de Julio 125, C. del Uruguay">
+                    C. del Uruguay (ER)
+                </button>
+                <button type="button" class="branch-pill" data-lat="-32.3095" data-lng="-60.7611" data-name="Sucursal Victoria (Entre Ríos)" data-address="Congreso 310, Victoria">
+                    Victoria (ER)
+                </button>
+                <button type="button" class="branch-pill" data-lat="-34.6037" data-lng="-58.3816" data-name="Sucursal CABA" data-address="Av. Corrientes 1420, CABA">
+                    CABA
+                </button>
+                <button type="button" class="branch-pill" data-lat="-31.4201" data-lng="-64.1888" data-name="Sucursal Córdoba" data-address="Bv. San Juan 540, Córdoba">
+                    Córdoba
+                </button>
+                <button type="button" class="branch-pill" data-lat="-32.9468" data-lng="-60.6393" data-name="Sucursal Rosario (Santa Fe)" data-address="Peatonal Córdoba 1180, Rosario">
+                    Rosario
+                </button>
+            </div>
+
+            <div id="argentinaMap" class="argentina-map"></div>
+            <p class="selected-branch-info" id="selectedBranchInfo">
+                <strong>Sucursal Paraná (Entre Ríos)</strong> — San Martín 450, Paraná
+            </p>
+        </section>
+
+        <!-- Formulario de pedidos -->
+        <section id="formulario-pedidos" class="order-section">
+            <h2>Realiza tu pedido</h2>
+            <form class="order-form" id="reservaForm">
+                <label for="nombre">Nombre completo:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Hernán Pérez" required>
+
+                <div class="form-row-2">
+                    <div class="form-field">
+                        <label for="email">Correo electrónico:</label>
+                        <input type="email" id="email" name="email" placeholder="tunombre@correo.com">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="telefono">Número telefónico:</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="Ej: 343 456 7890">
+                    </div>
+                </div>
+                <small class="form-help">Completá al menos un medio de contacto (correo o teléfono).</small>
+
+                <label for="localidad">Localidad (Entre Ríos):</label>
+                <select id="localidad" name="localidad" required>
+                    <option value="">Seleccioná una localidad de Entre Ríos...</option>
+                    <option value="Basavilbaso">Basavilbaso</option>
+                    <option value="Bovril">Bovril</option>
+                    <option value="Chajarí">Chajarí</option>
+                    <option value="Colón">Colón</option>
+                    <option value="Concepción del Uruguay">Concepción del Uruguay</option>
+                    <option value="Concordia">Concordia</option>
+                    <option value="Crespo">Crespo</option>
+                    <option value="Diamante">Diamante</option>
+                    <option value="Federación">Federación</option>
+                    <option value="Federal">Federal</option>
+                    <option value="Gualeguay">Gualeguay</option>
+                    <option value="Gualeguaychú">Gualeguaychú</option>
+                    <option value="Hasenkamp">Hasenkamp</option>
+                    <option value="Hernández">Hernández</option>
+                    <option value="La Paz">La Paz</option>
+                    <option value="Larroque">Larroque</option>
+                    <option value="Lucas González">Lucas González</option>
+                    <option value="Maciá">Maciá</option>
+                    <option value="María Grande">María Grande</option>
+                    <option value="Nogoyá">Nogoyá</option>
+                    <option value="Paraná">Paraná</option>
+                    <option value="Ramírez">Ramírez</option>
+                    <option value="Rosario del Tala">Rosario del Tala</option>
+                    <option value="San José">San José</option>
+                    <option value="San José de Feliciano">San José de Feliciano</option>
+                    <option value="San Salvador">San Salvador</option>
+                    <option value="Segui">Seguí</option>
+                    <option value="Urdinarrain">Urdinarrain</option>
+                    <option value="Viale">Viale</option>
+                    <option value="Victoria">Victoria</option>
+                    <option value="Villa Elisa">Villa Elisa</option>
+                    <option value="Villaguay">Villaguay</option>
+                </select>
+
+                <label for="articulo">Artículo o combo que te gustó:</label>
+                <input type="text" id="articulo" name="articulo" list="sugerencias-articulos" placeholder="Escribí el artículo, prenda o combo elegido..." required>
+                <datalist id="sugerencias-articulos">
+                    <option value="Ropa — Remera Oversize">
+                    <option value="Ropa — Buzo Hoodie">
+                    <option value="Ropa — Pantalón Cargo">
+                    <option value="Accesorios — Gorra / Mochila">
+                    <option value="Combo — Remera + Buzo">
+                    <option value="Combo — Outfit Completo">
+                    <option value="Oferta — Promo Especial">
+                </datalist>
+
+                <label for="mensaje">Detalles del pedido:</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Indicá talle, color, cantidad o dudas..." rows="4"></textarea>
+
+                <button type="submit" class="btn-submit">Enviar reserva</button>
+                <p class="form-feedback" id="reservaFeedback" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../script.js"></script>
+</body>
+
+</html>

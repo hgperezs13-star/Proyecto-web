@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cómo pedir</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="howto-body">
+    <nav class="nav">
+        <div class="nav__container">
+            <a href="../index.html" class="back-btn" title="Volver al inicio">
+                <i class="fa-solid fa-chevron-left"></i>
+            </a>
+            <h1 class="nav__title">Cómo pedir</h1>
+            <a href="reserva.html" class="nav-shortcut" title="Realizar pedido">
+                <i class="fa-solid fa-paper-plane"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="howto-stage">
+        <header class="howto-header">
+            <h2>Guía paso a paso</h2>
+            <p>Seguí el recorrido para hacer tu pedido en minutos</p>
+        </header>
+
+        <!-- Línea de energía + Módulos 1, 2 y 3 -->
+        <section class="energy-pipeline" aria-label="Pasos para pedir">
+            <div class="energy-track">
+                <div class="energy-beam" id="energyBeam"></div>
+            </div>
+
+            <article class="step-module" data-step="1">
+                <div class="step-node">1</div>
+                <div class="step-card">
+                    <h3>Explorá el catálogo</h3>
+                    <p>Revisá nuestras secciones de Ropa, Accesorios, Combos y Ofertas para elegir tus productos favoritos.</p>
+                </div>
+            </article>
+
+            <article class="step-module" data-step="2">
+                <div class="step-node">2</div>
+                <div class="step-card">
+                    <h3>Completá tu reserva</h3>
+                    <p>Ingresá a la sección <strong>Reserva ya</strong>, cargá tus datos y detallá talles, colores o combos elegidos.</p>
+                </div>
+            </article>
+
+            <article class="step-module" data-step="3">
+                <div class="step-node">3</div>
+                <div class="step-card">
+                    <h3>Confirmación y entrega</h3>
+                    <p>Te contactamos por WhatsApp o correo para confirmar stock, coordinar el pago y enviarte tu pedido.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- Flecha desplegable inferior -->
+        <div class="reveal-trigger-wrap" id="revealWrap">
+            <button type="button" class="reveal-arrow-btn" id="revealBtn" aria-expanded="false" aria-controls="contentDrawer">
+                <span>Explorar Contenido</span>
+                <i class="fa-solid fa-chevron-up"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- Panel desplegable hacia arriba con los apartados de Contenido -->
+    <section class="content-drawer" id="contentDrawer" aria-hidden="true">
+        <div class="content-drawer__inner">
+            <div class="drawer-header">
+                <h3>Nuestros apartados</h3>
+                <button type="button" class="drawer-close" id="closeDrawerBtn" title="Cerrar">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+            </div>
+            <p class="drawer-subtitle">Elegí una categoría para ver el stock o pasá directo a reservar</p>
+
+            <div class="category-grid drawer-grid">
+                <a href="contenido.html" class="category-card category-card--ropa" style="text-decoration: none;">
+                    <div class="category-card__content">
+                        <h3>Ropa</h3>
+                        <p>Remeras, buzos, pantalones y prendas de temporada.</p>
+                    </div>
+                </a>
+
+                <a href="contenido.html" class="category-card category-card--accesorios" style="text-decoration: none;">
+                    <div class="category-card__content">
+                        <h3>Accesorios</h3>
+                        <p>Gorras, mochilas, cinturones y detalles.</p>
+                    </div>
+                </a>
+
+                <a href="contenido.html" class="category-card category-card--combos" style="text-decoration: none;">
+                    <div class="category-card__content">
+                        <h3>Combos</h3>
+                        <p>Conjuntos armados con precio especial.</p>
+                    </div>
+                </a>
+
+                <a href="contenido.html" class="category-card category-card--ofertas" style="text-decoration: none;">
+                    <div class="category-card__content">
+                        <h3>Ofertas</h3>
+                        <p>Promociones destacadas por tiempo limitado.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="drawer-cta">
+                <a href="reserva.html" class="btn-go-order">Ir a Reserva ya <i class="fa-solid fa-paper-plane"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>
