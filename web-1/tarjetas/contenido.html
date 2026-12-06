@@ -4,58 +4,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contenido</title>
+    <title>Contenido — Proyecto Web</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
 </head>
 
-<body>
-    <nav class="nav">
+<body class="content-page">
+    <nav class="nav" id="mainNav">
         <div class="nav__container">
+            <div class="menu-toggle">
+                <input type="checkbox" id="menu-check">
+                <label for="menu-check" class="menu-btn" aria-label="Abrir o cerrar menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+            </div>
+
+            <a href="../index.html" class="nav__brand" aria-label="Volver al inicio">
+                <img src="../assets/logo.svg" alt="Logo Proyecto" class="nav__logo">
+                <span class="nav__title">Proyecto</span>
+            </a>
+
             <a href="../index.html" class="back-btn" title="Volver al inicio">
-                <i class="fa-solid fa-chevron-left"></i>
+                <i class="fa-solid fa-arrow-left"></i>
             </a>
-            <h1 class="nav__title">Contenido</h1>
-            <a href="../index.html#formulario-pedidos" class="nav-shortcut" title="Realizar pedido">
-                <i class="fa-solid fa-truck"></i>
-            </a>
+
+            <ul class="nav__list">
+                <li class="nav__item"><a href="../index.html" class="nav__link">Inicio</a></li>
+                <li class="nav__item"><a href="contenido.html" class="nav__link">Contenido</a></li>
+                <li class="nav__item"><a href="reserva.html" class="nav__link">Reserva</a></li>
+                <li class="nav__item"><a href="como-pedir.html" class="nav__link">Cómo pedir</a></li>
+                <li class="nav__item"><a href="sucursales.html" class="nav__link">Sucursales</a></li>
+            </ul>
         </div>
     </nav>
 
     <main class="catalog-page">
-        <h2>Nuestros productos</h2>
-        <p class="subtitle">Visualiza nuestro stock y déjanos saber tus gustos</p>
+        <h1>CATÁLOGO & NOVEDADES</h1>
+        <p class="subtitle">Explorá cada apartado, dale Me Gusta a tus prendas favoritas y armá tu carrito.</p>
 
-        <section class="category-grid" aria-label="Categorías de productos">
-            <article class="category-card category-card--ropa">
-                <div class="category-card__content">
-                    <h3>Ropa</h3>
-                    <p>Remeras, buzos, pantalones y prendas de temporada.</p>
-                </div>
-            </article>
+        <!-- Barra superior de acciones: Favoritos, Carrito y Modo Dueño -->
+        <div class="store-toolbar">
+            <div class="category-filters" id="categoryFilters" role="tablist" aria-label="Filtrar por apartado">
+                <button type="button" class="filter-pill is-active" data-category="todos">Todos</button>
+                <button type="button" class="filter-pill" data-category="ropa">Ropa</button>
+                <button type="button" class="filter-pill" data-category="accesorios">Accesorios</button>
+                <button type="button" class="filter-pill" data-category="combos">Combos</button>
+                <button type="button" class="filter-pill" data-category="ofertas">Ofertas</button>
+            </div>
 
-            <article class="category-card category-card--accesorios">
-                <div class="category-card__content">
-                    <h3>Accesorios</h3>
-                    <p>Gorras, mochilas, cinturones y detalles que completan el look.</p>
-                </div>
-            </article>
+            <div class="user-bag-actions">
+                <button type="button" class="bag-action-btn" id="openLikesBtn" title="Ver mis Me Gusta">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Me gusta</span>
+                    <span class="badge-count" id="likesCountBadge">0</span>
+                </button>
 
-            <article class="category-card category-card--combos">
-                <div class="category-card__content">
-                    <h3>Combos</h3>
-                    <p>Conjuntos armados con precio especial para combinar fácil.</p>
-                </div>
-            </article>
+                <button type="button" class="bag-action-btn" id="openCartBtn" title="Ver mi carrito">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Carrito</span>
+                    <span class="badge-count" id="cartCountBadge">0</span>
+                </button>
 
-            <article class="category-card category-card--ofertas">
-                <div class="category-card__content">
-                    <h3>Ofertas</h3>
-                    <p>Promociones destacadas y oportunidades por tiempo limitado.</p>
+                <button type="button" class="owner-toggle-btn" id="toggleOwnerPanelBtn" title="Panel de dueño">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Dueño</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel de Administración del Dueño (Oculto por defecto, se desbloquea con clave) -->
+        <section class="owner-panel" id="ownerPanel" hidden>
+            <div class="owner-panel__header">
+                <h3><i class="fa-solid fa-sliders"></i> Gestión de Productos y Stock (Modo Dueño)</h3>
+                <button type="button" class="owner-close-btn" id="closeOwnerPanelBtn" aria-label="Cerrar panel de dueño">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="owner-panel__hint">
+                Los productos que agregues aquí aparecerán al instante en este feed y girando en <strong>Novedades</strong> del inicio.
+            </p>
+
+            <form id="ownerProductForm" class="owner-form">
+                <div class="form-row-2">
+                    <div class="form-field">
+                        <label for="prodName">Nombre de la prenda / producto *</label>
+                        <input type="text" id="prodName" placeholder="Ej: Buzo Oversize Bordó" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="prodCategory">Apartado de contenido *</label>
+                        <select id="prodCategory" required>
+                            <option value="ropa">Ropa</option>
+                            <option value="accesorios">Accesorios</option>
+                            <option value="combos">Combos</option>
+                            <option value="ofertas">Ofertas</option>
+                        </select>
+                    </div>
                 </div>
-            </article>
+
+                <div class="form-row-2">
+                    <div class="form-field">
+                        <label for="prodPrice">Precio ($) *</label>
+                        <input type="number" id="prodPrice" min="0" step="100" placeholder="Ej: 28500" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="prodStock">Stock inicial (unidades) *</label>
+                        <input type="number" id="prodStock" min="0" value="5" required>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-field">
+                        <label for="prodImageFile">Subir foto desde tu dispositivo</label>
+                        <input type="file" id="prodImageFile" accept="image/*">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="prodImageUrl">O pegar enlace (URL) de imagen</label>
+                        <input type="url" id="prodImageUrl" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="prodDesc">Descripción del producto *</label>
+                    <textarea id="prodDesc" rows="2" placeholder="Talles disponibles, tela, detalles del combo..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-plus"></i> Publicar producto en catálogo y novedades
+                </button>
+            </form>
+
+            <div class="owner-stock-manager">
+                <h4>Control rápido de stock</h4>
+                <div id="ownerStockList" class="owner-stock-list"></div>
+            </div>
         </section>
+
+        <!-- Feed estilo Instagram -->
+        <section class="ig-feed" id="igFeed" aria-label="Publicaciones de productos"></section>
     </main>
+
+    <!-- Cajón lateral / Modal para ver Me Gusta y Carrito -->
+    <div class="drawer-backdrop" id="bagBackdrop" hidden></div>
+    <aside class="user-bag-drawer" id="userBagDrawer" aria-hidden="true">
+        <div class="user-bag-drawer__header">
+            <div class="drawer-tabs">
+                <button type="button" class="drawer-tab is-active" data-tab="cart">
+                    <i class="fa-solid fa-bag-shopping"></i> Mi Carrito (<span id="drawerCartCount">0</span>)
+                </button>
+                <button type="button" class="drawer-tab" data-tab="likes">
+                    <i class="fa-solid fa-heart"></i> Me Gusta (<span id="drawerLikesCount">0</span>)
+                </button>
+            </div>
+            <button type="button" class="drawer-close" id="closeBagDrawerBtn" aria-label="Cerrar panel">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="user-bag-drawer__body" id="bagDrawerBody"></div>
+
+        <div class="user-bag-drawer__footer" id="bagDrawerFooter"></div>
+    </aside>
+
+    <footer id="seccion-contactos">
+        <section class="box box1">
+            <h2>Contactanos</h2>
+            <div class="contact-container">
+                <a href="https://wa.me/3454164791" target="_blank" rel="noopener noreferrer" class="contact-item" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://instagram.com/perezzhernann" target="_blank" rel="noopener noreferrer" class="contact-item" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="mailto:hgperezs13@gmail.com" class="contact-item" aria-label="Correo electrónico">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+            </div>
+            <hr>
+        </section>
+    </footer>
+
+    <script src="../script.js"></script>
 </body>
 
 </html>

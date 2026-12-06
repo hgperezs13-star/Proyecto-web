@@ -5,34 +5,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Proyecto Web</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="home-page">
-    <nav class="nav">
+    <nav class="nav" id="mainNav">
         <div class="nav__container">
             <div class="menu-toggle">
                 <input type="checkbox" id="menu-check">
-                <label for="menu-check" class="menu-btn" aria-label="Abrir menú">
+                <label for="menu-check" class="menu-btn" aria-label="Abrir o cerrar menú">
                     <span></span>
                     <span></span>
                     <span></span>
                 </label>
             </div>
 
-            <h1 class="nav__title">Proyecto</h1>
+            <a href="#" class="nav__brand" aria-label="Inicio del proyecto">
+                <img src="assets/logo.svg" alt="Logo Proyecto" class="nav__logo">
+                <span class="nav__title"></span>
+            </a>
 
             <a href="tarjetas/reserva.html" class="nav-shortcut" title="Realizar pedido">
                 <i class="fa-solid fa-paper-plane"></i>
             </a>
 
-            <ul class="nav__list">
+            <ul class="nav__list" id="navDropdownList">
                 <li class="nav__item"><a href="#" class="nav__link">Inicio</a></li>
                 <li class="nav__item"><a href="tarjetas/contenido.html" class="nav__link">Contenido</a></li>
                 <li class="nav__item"><a href="tarjetas/reserva.html" class="nav__link">Reserva</a></li>
+                <li class="nav__item"><a href="tarjetas/como-pedir.html" class="nav__link">Cómo pedir</a></li>
                 <li class="nav__item"><a href="#seccion-contactos" class="nav__link">Sobre nosotros</a></li>
             </ul>
         </div>
@@ -42,19 +45,31 @@
     <p class="subtitle">Bienvenido a nuestra página oficial, donde encontrarás todos nuestros productos y contactos.</p>
     <hr class="divider">
 
-    <section class="cards-section">
-        <div class="cards-container">
+    <section class="cards-section" id="cardsSection">
+        <div class="cards-container" id="cardsContainer">
             <a href="tarjetas/contenido.html" class="card-link">
-                <div class="card card1">Contenido</div>
+                <div class="card card1">
+                    <i class="fa-solid fa-layer-group card__icon" aria-hidden="true"></i>
+                    <span class="card__label">Contenido</span>
+                </div>
             </a>
             <a href="tarjetas/reserva.html" class="card-link">
-                <div class="card card2">Reserva ya</div>
+                <div class="card card2">
+                    <i class="fa-solid fa-calendar-check card__icon" aria-hidden="true"></i>
+                    <span class="card__label">Reserva ya</span>
+                </div>
             </a>
             <a href="tarjetas/sucursales.html" class="card-link">
-                <div class="card card3">Sucursales</div>
+                <div class="card card3">
+                    <i class="fa-solid fa-location-dot card__icon" aria-hidden="true"></i>
+                    <span class="card__label">Sucursales</span>
+                </div>
             </a>
             <a href="tarjetas/como-pedir.html" class="card-link">
-                <div class="card card4">Como pedir</div>
+                <div class="card card4">
+                    <i class="fa-solid fa-list-check card__icon" aria-hidden="true"></i>
+                    <span class="card__label">Como pedir</span>
+                </div>
             </a>
         </div>
     </section>
@@ -62,88 +77,11 @@
     <div class="main-content">
         <aside class="preview-box">
             <h3>Novedades</h3>
-            <p>Ingresos de productos y más.</p>
+            <p>Últimos ingresos cargados en la tienda.</p>
             <hr>
 
-            <div class="news-marquees" aria-label="Nuevas prendas en movimiento">
-                <!-- Fila 1: mueve hacia la izquierda -->
-                <div class="marquee-row marquee-row--left">
-                    <div class="marquee-track">
-                        <figure class="marquee-item">
-                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=75" alt="Remera básica nueva temporada">
-                            <figcaption>Remera básica</figcaption>
-                        </figure>
-                        <figure class="marquee-item">
-                            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=400&q=75" alt="Buzo hoodie nuevo ingreso">
-                            <figcaption>Buzo hoodie</figcaption>
-                        </figure>
-                        <figure class="marquee-item">
-                            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=400&q=75" alt="Jean clásico nuevo">
-                            <figcaption>Jean clásico</figcaption>
-                        </figure>
-                        <figure class="marquee-item">
-                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=400&q=75" alt="Campera liviana">
-                            <figcaption>Campera liviana</figcaption>
-                        </figure>
-
-                        <figure class="marquee-item" aria-hidden="true">
-                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=75" alt="">
-                            <figcaption>Remera básica</figcaption>
-                        </figure>
-                        <figure class="marquee-item" aria-hidden="true">
-                            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=400&q=75" alt="">
-                            <figcaption>Buzo hoodie</figcaption>
-                        </figure>
-                        <figure class="marquee-item" aria-hidden="true">
-                            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=400&q=75" alt="">
-                            <figcaption>Jean clásico</figcaption>
-                        </figure>
-                        <figure class="marquee-item" aria-hidden="true">
-                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=400&q=75" alt="">
-                            <figcaption>Campera liviana</figcaption>
-                        </figure>
-                    </div>
-                </div>
-
-                <!-- Fila 2: mueve hacia la derecha -->
-                <div class="marquee-row marquee-row--right">
-                    <div class="marquee-track">
-                        <figure class="marquee-item">
-                            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=400&q=75" alt="Remera estampada">
-                            <figcaption>Remera estampada</figcaption>
-                        </figure>
-                        <figure class="marquee-item">
-                            <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=400&q=75" alt="Camisa urbana">
-                            <figcaption>Camisa urbana</figcaption>
-                        </figure>
-                        <figure class="marquee-item">
-                            <img src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=400&q=75" alt="Conjunto de ropa">
-                            <figcaption>Combo de temporada</figcaption>
-                        </figure>
-                        <figure class="marquee-item">
-                            <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0b?auto=format&fit=crop&w=400&q=75" alt="Selección de prendas">
-                            <figcaption>Ingreso destacado</figcaption>
-                        </figure>
-
-                        <figure class="marquee-item" aria-hidden="true">
-                            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=400&q=75" alt="">
-                            <figcaption>Remera estampada</figcaption>
-                        </figure>
-                        <figure class="marquee-item" aria-hidden="true">
-                            <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=400&q=75" alt="">
-                            <figcaption>Camisa urbana</figcaption>
-                        </figure>
-                        <figure class="marquee-item" aria-hidden="true">
-                            <img src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=400&q=75" alt="">
-                            <figcaption>Combo de temporada</figcaption>
-                        </figure>
-                        <figure class="marquee-item" aria-hidden="true">
-                            <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0b?auto=format&fit=crop&w=400&q=75" alt="">
-                            <figcaption>Ingreso destacado</figcaption>
-                        </figure>
-                    </div>
-                </div>
-            </div>
+            <!-- Contenedor dinámico alimentado por script.js con los productos más recientes -->
+            <div class="news-marquees" id="homeNewsMarquees" aria-label="Nuevas prendas en movimiento"></div>
         </aside>
     </div>
 
