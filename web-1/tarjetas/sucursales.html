@@ -1,33 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reservas</title>
+    <title>tu Cuenta — Proyecto Web</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
-    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 </head>
-<nav class="nav">
-    <div class="nav__container">
-        <a href="../index.html" class="back-btn" title="Volver al inicio">
-            <i class="fa-solid fa-chevron-left"></i>
-        </a>
-        <h1 class="nav__title">Ubicanos</h1>
-<a href="../index.html#formulario-pedidos" class="nav-shortcut" title="Realizar pedido">
-   <i class="fa-solid fa-location-dot"></i></a>            
-    </div>
-</nav>
 
-<main style="margin-top: 100px; padding: 2rem; text-align: center;">
-<h2>Encuentra nuestras sucursales</h2>
- <p>Visualiza nuestras ubicaciones y contactanos para más información</p>
+<body class="branches-page-body">
+    <nav class="nav" id="mainNav">
+        <div class="nav__container">
+            <div class="menu-toggle">
+                <input type="checkbox" id="menu-check">
+                <label for="menu-check" class="menu-btn" aria-label="Abrir o cerrar menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+            </div>
 
+            <a href="../index.html" class="nav__brand" aria-label="Volver al inicio">
+                <img src="../assets/logo.svg" alt="Logo Proyecto" class="nav__logo">
+                <span class="nav__title">Proyecto</span>
+            </a>
 
+            <a href="../index.html" class="back-btn" title="Volver al inicio">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
 
-<body>
+            <ul class="nav__list">
+                <li class="nav__item"><a href="../index.html" class="nav__link">Inicio</a></li>
+                <li class="nav__item"><a href="contenido.html" class="nav__link">Contenido</a></li>
+                <li class="nav__item"><a href="reserva.html" class="nav__link">Reserva</a></li>
+                <li class="nav__item"><a href="como-pedir.html" class="nav__link">Cómo pedir</a></li>
+                <li class="nav__item"><a href="sucursales.html" class="nav__link">Sucursales y Cuenta</a></li>
+            </ul>
+        </div>
+    </nav>
 
+    <main class="branches-page">
+        <h1>CUENTA PERSONAL</h1>
+        <p class="subtitle">Creá tu cuenta de cliente para guardar tus gustos, acceder a beneficios y gestionar tus compras.</p>
+
+        <div class="account-grid">
+            <section class="account-card">
+                <h3><i class="fa-solid fa-user-plus"></i> Crear o actualizar cuenta</h3>
+                <form id="clientAccountForm" class="account-form">
+                    <div class="form-field">
+                        <label for="clientName">Nombre y apellido *</label>
+                        <input type="text" id="clientName" placeholder="Tu nombre completo" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="clientContact">Correo electrónico o teléfono *</label>
+                        <input type="text" id="clientContact" placeholder="ejemplo@correo.com o 3454..." required>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-field">
+                            <label for="clientBranch">Sucursal habitual</label>
+                            <select id="clientBranch">
+                                <option value="Paraná (Entre Ríos)">Paraná (Entre Ríos)</option>
+                                <option value="Concordia (Entre Ríos)">Concordia (Entre Ríos)</option>
+                                <option value="CABA">CABA</option>
+                                <option value="Córdoba">Córdoba</option>
+                                <option value="Rosario (Santa Fe)">Rosario (Santa Fe)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="clientPrefCat">Estilo / apartado preferido</label>
+                            <select id="clientPrefCat">
+                                <option value="ropa">Ropa</option>
+                                <option value="accesorios">Accesorios</option>
+                                <option value="combos">Combos</option>
+                                <option value="ofertas">Ofertas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fa-solid fa-check"></i> Guardar cuenta de cliente
+                    </button>
+                </form>
+            </section>
+
+            <section class="account-card" id="clientAccountSummary"></section>
+        </div>
+
+        <section class="account-card" id="clientSavedActivity"></section>
+    </main>
+
+    <script src="../script.js"></script>
 </body>
 
 </html>
